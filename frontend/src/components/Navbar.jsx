@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, PhoneCall } from "lucide-react";
 import Logo from "./Logo";
+import { CONTACT } from "../data/content";
 
 const LINKS = [
   { to: "/", label: "Home", id: "home" },
@@ -11,13 +12,18 @@ const LINKS = [
   { to: "/contact", label: "Contact", id: "contact" },
 ];
 
+const phoneHref = `tel:${(CONTACT?.phone || "+919510096592").replace(/[^+\d]/g, "")}`;
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -26,6 +32,13 @@ export default function Navbar() {
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
     <header
@@ -36,7 +49,12 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-12">
-        <Link to="/" data-testid="nav-link-home-logo" aria-label="Saachi Infosoft Technologies home">
+        <Link
+          to="/"
+          data-testid="nav-link-home-logo"
+          aria-label="Saachi Infosoft Technologies home"
+          onClick={() => setOpen(false)}
+        >
           <Logo light={false} />
         </Link>
 
@@ -50,7 +68,7 @@ export default function Navbar() {
                 `rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 ${
                   isActive
                     ? "border border-red-200 bg-red-50 text-red-600"
-                    : "border border-transparent text-slate-600 hover:text-slate-900"
+                    : "border border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
                 }`
               }
             >
@@ -60,14 +78,14 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            to="/contact"
+          <a
+            href={phoneHref}
             data-testid="nav-cta-get-in-touch"
             className="group hidden items-center gap-2 rounded-full bg-gradient-to-r from-brand via-brand-bright to-brand-dark px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(220,38,38,0.5)] transition-transform duration-150 hover:scale-[1.03] sm:inline-flex"
           >
             Get in Touch
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+            <PhoneCall className="h-4 w-4 transition-transform duration-150 group-hover:scale-110" />
+          </a>
           <button
             type="button"
             data-testid="nav-mobile-menu-toggle"
@@ -83,10 +101,10 @@ export default function Navbar() {
 
       {open && (
         <div
-          className="border-b border-slate-200 bg-white lg:hidden"
+          className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto border-t border-slate-100 bg-white lg:hidden"
           data-testid="nav-mobile-menu"
         >
-          <div className="space-y-1 px-4 py-4 sm:px-6">
+          <div className="space-y-1.5 px-4 py-5 sm:px-6">
             {LINKS.map((l) => (
               <NavLink
                 key={l.id}
@@ -94,24 +112,25 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 data-testid={`nav-mobile-link-${l.id}`}
                 className={({ isActive }) =>
-                  `block rounded-xl px-4 py-3 font-display text-lg font-semibold transition-colors ${
+                  `block rounded-xl px-4 py-3.5 font-display text-lg font-semibold transition-colors ${
                     isActive
                       ? "bg-red-50 text-red-600"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
                   }`
                 }
               >
                 {l.label}
               </NavLink>
             ))}
-            <Link
-              to="/contact"
+            <a
+              href={phoneHref}
               onClick={() => setOpen(false)}
               data-testid="nav-mobile-cta"
-              className="mt-3 block rounded-xl bg-gradient-to-r from-brand to-brand-dark px-4 py-3.5 text-center font-display text-base font-semibold text-white"
+              className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-dark px-4 py-3.5 text-center font-display text-base font-semibold text-white"
             >
+              <PhoneCall className="h-4 w-4" />
               Get in Touch
-            </Link>
+            </a>
           </div>
         </div>
       )}
