@@ -10,8 +10,6 @@ import {
   TrendingUp,
   Sparkles,
   CheckCircle2,
-  Gift,
-  Timer,
 } from "lucide-react";
 import { Reveal, MaskedLine, SectionTag, SectionHeading, Counter } from "@/components/Reveal";
 import { SERVICES, STATS, MARQUEE_ITEMS, IMAGES } from "@/data/content";
@@ -35,66 +33,20 @@ const WHY_US = [
   },
 ];
 
-function NovemberOfferBanner() {
+function DecemberOfferBanner() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-12" data-testid="november-offer-banner">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-12" data-testid="december-offer-banner">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-red-200 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 p-5 shadow-2xl sm:p-8 lg:p-10 text-white">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            {/* Left side: Poster Image */}
-            <div className="lg:col-span-6 overflow-hidden rounded-2xl border border-white/10 shadow-xl">
-              <img
-                src="/images/November.png"
-                alt="November Free Website Offer - First 2 Clients Only"
-                className="w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
-              />
-            </div>
-
-            {/* Right side: Offer Content & CTA */}
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                <span className="flex items-center gap-1.5 rounded-full bg-brand px-3 sm:px-3.5 py-1 font-mono text-xs font-bold text-white shadow-md">
-                  <Gift className="h-4 w-4" /> First 2 Clients Only
-                </span>
-                <span className="flex items-center gap-1 text-xs font-semibold text-slate-300">
-                  <Timer className="h-4 w-4 text-brand" /> Valid Nov 1 – Nov 30
-                </span>
-              </div>
-
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-                Get Your Website Built <span className="text-gradient-red">100% Free</span>
-              </h2>
-
-              <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                Exclusive November Special: Pay only for standard domain & hosting setup. Zero development fees and full handover included!
-              </p>
-
-              <div className="space-y-2.5 pt-2 text-xs sm:text-sm font-medium text-slate-200">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                  <span>Custom React / WordPress development</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                  <span>Mobile responsive & SEO-optimized</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                  <span>WhatsApp chat integration & admin access</span>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand via-brand-bright to-brand-dark px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-[0_10px_30px_-8px_rgba(220,38,38,0.6)] transition-all duration-300 hover:scale-[1.03]"
-                >
-                  Claim Your Free Website <ArrowUpRight className="h-5 w-5" />
-                </Link>
-              </div>
-            </div>
+        <Link to="/contact" aria-label="Get 50 percent off your project this December">
+          <div className="overflow-hidden rounded-3xl border border-red-200 bg-white shadow-xl transition-transform duration-300 hover:scale-[1.01]">
+            <img
+              src="/images/DecemberOffer.png"
+              alt="Saachi Infosoft Technologies December offer: 50 percent off every project, with the price reduced from ₹9,999 to ₹4,999"
+              className="w-full h-auto object-cover"
+              loading="lazy"
+            />
           </div>
-        </div>
+        </Link>
       </Reveal>
     </section>
   );
@@ -327,8 +279,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ NOVEMBER OFFER BANNER ============ */}
-      <NovemberOfferBanner />
+      {/* ============ DECEMBER OFFER BANNER ============ */}
+      <DecemberOfferBanner />
 
       <Marquee />
 
