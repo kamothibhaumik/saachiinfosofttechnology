@@ -1,20 +1,19 @@
 
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles, Timer, CheckCircle2, Gift } from "lucide-react";
+import { ArrowUpRight, Timer, CheckCircle2, Gift } from "lucide-react";
 import { Reveal, SectionTag } from "@/components/Reveal";
 
 const SPECIAL_OFFER = {
   title: "Exclusive December Website Offer",
   badge: "50% OFF Every Project",
-  discount: "₹9,999",
-  offerPrice: "₹4,999",
+  discount: "50% OFF",
   subDiscount: "Save 50% — December Special!",
   description:
-    "Give your business the online presence it deserves! Get a professionally designed, modern and responsive website at 50% OFF. This special discount is available for projects booked during December only.",
+    "Give your business the online presence it deserves! Get a professionally designed, modern, responsive and SEO-friendly website at 50% OFF. This special discount is available for projects booked during December only.",
   features: [
     "Custom 1–3 page website development",
     "Modern, professional & responsive design",
+    "SEO-friendly website structure",
     "Mobile-friendly & fast-loading website",
     "1 Year Domain & Hosting (Free)*",
     "1 Month Free Website Maintenance",
@@ -46,7 +45,8 @@ export default function Ads() {
 
           <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600">
             December special! Build a powerful online presence for your
-            business at half the price. Limited-time offer on every project.
+            business with a modern, responsive and SEO-friendly website
+            at 50% OFF. Limited-time offer on every project.
           </p>
         </div>
       </section>
@@ -77,20 +77,10 @@ export default function Ads() {
                 {SPECIAL_OFFER.title}
               </h2>
 
-              {/* PRICING */}
+              {/* DISCOUNT */}
               <div className="mt-5 rounded-2xl border border-red-100 bg-red-50/70 p-5 sm:p-7">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-xl sm:text-2xl font-bold text-slate-400 line-through">
-                    {SPECIAL_OFFER.discount}
-                  </span>
-
-                  <span className="rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">
-                    50% OFF
-                  </span>
-                </div>
-
-                <p className="mt-2 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gradient-red">
-                  {SPECIAL_OFFER.offerPrice}
+                <p className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gradient-red">
+                  {SPECIAL_OFFER.discount}
                 </p>
 
                 <p className="mt-2 text-sm sm:text-base font-semibold text-slate-700">
